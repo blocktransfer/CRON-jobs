@@ -1,0 +1,8 @@
+template-file-path: cloudformation/aws-organizations-resource-policy.yaml
+
+parameters: {}
+
+tags:
+  source: public-git
+  system: aws-organizations
+  status: draft-only

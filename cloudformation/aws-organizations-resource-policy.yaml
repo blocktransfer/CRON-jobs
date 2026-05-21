@@ -1,0 +1,11 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Placeholder stack for AWS Organizations resource policy management from Git.
+
+Resources:
+  OrganizationsResourcePolicyPlaceholder:
+    Type: AWS::CloudFormation::WaitConditionHandle
+
+Outputs:
+  Status:
+    Description: Deployment is intentionally disabled until CloudFormation Git sync is configured.
+    Value: draft-only
