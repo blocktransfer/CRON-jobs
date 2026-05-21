@@ -1,0 +1,43 @@
+name: Validate AWS org permissions
+
+on:
+  pull_request:
+    paths:
+      - "cloudformation/**"
+      - "deployments/**"
+      - "policies/**"
+      - ".github/workflows/validate-aws-org-permissions.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate YAML parses
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import yaml
+
+          for path in list(Path('cloudformation').rglob('*.yaml')) + list(Path('deployments').rglob('*.yaml')):
+            with path.open('r', encoding='utf-8') as handle:
+              yaml.safe_load(handle)
+            print(f'validated {path}')
+          PY
+
+      - name: Validate JSON parses
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+
+          for path in Path('policies').rglob('*.json'):
+            with path.open('r', encoding='utf-8') as handle:
+              json.load(handle)
+            print(f'validated {path}')
+          PY
