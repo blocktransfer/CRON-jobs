@@ -1,0 +1,9 @@
+# AWS Health issue-comment preview
+
+[Issue #8](https://github.com/blocktransfer/CRON-jobs/issues/8). The reference path is intentionally dry-run. It does not connect to GitHub or AWS, send a comment or notification, or log the raw payload. The synthetic tests exercise the shape from the [AWS Health EventBridge schema](https://docs.aws.amazon.com/health/latest/ug/aws-health-events-eventbridge-schema.html). Separate AWS User Notifications formats are not accepted until their schema and sanitization are explicitly reviewed.
+
+The preview uses only reviewed service and region codes, approved opaque account aliases, a mapped category, a validated UTC timestamp, and fixed manually authored summaries. For organization events it uses the affected account when supplied, not the management account receiving the event. Unmapped accounts, unknown values, invalid input, unsupported event types and abuse events are suppressed. Resources, free text, AWS IDs, ARNs, entity lists, tags, contact/case details and URLs are never copied. Do not build a comment from the input or log/attach it to a run.
+
+Run tests with `python3 -m unittest discover -s tests`, or `python3 aws_health/preview.py event.json aliases.json` with tested synthetic local files. The supplied Lambda-compatible handler also only returns a preview; an empty or bad alias configuration fails closed. Keep real account-ID-to-opaque-alias mappings private, not committed.
+
+A future integration needs a securely verified AWS account and event-bus policy, a separate downstream publisher permitted to comment only on the authorized standing issue/repo, preview review with synthetic inputs, and deduplication without exposing event IDs. Treat unredacted AWS event histories, logs, DLQs, retries and audit storage as restricted data. Configure the eventual transport only after reviewing repository visibility and least privilege. Nothing was deployed or sent by this branch.
