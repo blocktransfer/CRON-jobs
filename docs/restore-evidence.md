@@ -1,0 +1,9 @@
+# Recovery coverage and restore evidence
+
+[Issue #2](https://github.com/blocktransfer/CRON-jobs/issues/2). This runbook design does not inspect, enable, copy, delete or restore any database. Confirm the engine and source classification before selecting any backup feature.
+
+For each protected dataset, owners privately record backup type, actual earliest/latest recoverable UTC point, current coverage, successful job time, encryption and retention/hold authority, independent destination scope, monitor ownership and restore objectives. Treat gaps as review items rather than pretending a scheduled job proves coverage. If an approved system is DynamoDB, [AWS PITR documentation](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html) describes a configurable recovery capability of up to 35 days, not a promise about any BlockTransfer table. PITR and a durable retained record export serve different purposes.
+
+Dry-run daily manifest: source role and opaque dataset ID, job/policy version, coverage bounds, count and checksum, latest successful restore drill, and discrepancy codes. Store actual references, paths, digests and audit details privately. Synthetic job fixtures should cover missed runs, repeated messages, an unavailable restore point, a KMS permission error, cross-account deny, corrupt export, partial restore and an operator inspecting a false-positive alarm. The only public artifact should be this design, not output about any account or custodian.
+
+Acceptance before enabling: assigned backup/recovery owners approve measured coverage, constrained service permissions, a separate restore destination, integrity/reconciliation after restoring fabricated data, an alert route, and explicit retention/hold decisions. Do not use the statutory clock, set retention periods, move backups, or enable a schedule without proper review and authorization.
