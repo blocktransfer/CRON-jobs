@@ -1,0 +1,9 @@
+# Sanctions screening design and stage gates
+
+[Issue #1](https://github.com/blocktransfer/CRON-jobs/issues/1). This evaluates a controlled screening design without screening anyone, refreshing a live list, or stating a compliance conclusion.
+
+[OFAC's Sanctions List Service](https://ofac.treasury.gov/sanctions-list-service) offers SDN and consolidated non-SDN data; those lists are not interchangeable. [OFAC's framework](https://ofac.treasury.gov/media/16331/download?inline) describes an organization-specific risk-based compliance program. Compliance/counsel must approve covered persons, lists, cadence or triggering events, program-specific measures, match methodology, licensing/exemptions and who decides any action. Do not assume obligations are identical across business roles or rely on this document for a determination.
+
+Keep public list ingest separate from restricted holder data. In an approved test harness use immutable source/version/digest and update time, abort on stale, partial or malformed data, and never call an outdated run current. The restricted matching process should only raise a review candidate with an internal case, source snapshot identity and evidence; it must not block, release, contact a person or report externally on a heuristic name match. Store private decisions and evidence in the approved system rather than event JSON, logs, GitHub or public dashboards.
+
+Test with fictional identities/data: Unicode and aliases, names differing in punctuation, two different people with the same normalized name, required disambiguators absent, an unparseable source update, delayed list refresh, superseded reviewer decision and a repeat run. Define acceptance metrics and escalation with reviewers before enabling any schedule. No real data, credentials, reporting or decision logic was deployed.
